@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="PhyState: a world model that forecasts the physics-grounded 4D future from RGB.">
+  <meta name="keywords" content="PhyState, world model, 4D, physics, latent space, point tracking, robotics">
+  <title>PhyState: From RGB to Physics-Grounded 4D Latent World Models</title>
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
+  <link rel="stylesheet" href="./static/css/phystate.css">
+</head>
+<body>
+
+<nav class="topnav" aria-label="Sections">
+  <div class="topnav-in">
+    <a class="brand" href="#top">PhyState</a>
+    <div class="navlinks">
+      <a href="#video">Video</a>
+      <a href="#abstract">Abstract</a>
+      <a href="#architecture">Architecture</a>
+      <a href="#real-demo">Real-World Demo</a>
+      <a href="#kubric">Kubric</a>
+      <a href="#droid">DROID</a>
+      <a href="#mpc">Rope MPC</a>
+    </div>
+  </div>
+</nav>
+
+<section class="hero" id="top">
+  <div class="hero-body">
+    <div class="container is-max-desktop has-text-centered">
+      <h1 class="title is-1 publication-title">PhyState: From RGB to Physics-Grounded<br>4D Latent World Models</h1>
+      <div class="publication-authors">
+        <span class="author-block"><a href="http://yuqunw.github.io">Yuqun Wu</a><sup>1,2</sup>,</span>
+        <span class="author-block"><a href="https://voletiv.github.io/">Vikram Voleti</a><sup>1</sup>,</span>
+        <span class="author-block"><a href="https://scholar.google.com/citations?user=NlAB4EsAAAAJ">Mallikarjun Byrasandra Ramalinga Reddy</a><sup>1</sup>,</span>
+        <span class="author-block"><a href="https://hungdche.github.io">Henry Che</a><sup>2</sup>,</span>
+        <span class="author-block"><a href="https://vveicao.github.io/">Wei Cao</a><sup>1,2</sup>,</span>
+        <span class="author-block"><a href="http://dhoiem.cs.illinois.edu">Derek Hoiem</a><sup>2</sup>,</span>
+        <span class="author-block"><a href="https://shenlong.web.illinois.edu">Shenlong Wang</a><sup>2</sup>,</span>
+        <span class="author-block"><a href="https://www.linkedin.com/in/sv3d/">Shimon Vainer</a><sup>1</sup>,</span>
+        <span class="author-block"><a href="https://markboss.me/">Mark Boss</a><sup>1</sup></span>
+      </div>
+      <div class="publication-authors">
+        <span class="author-block"><sup>1</sup>Stability AI,</span>
+        <span class="author-block"><sup>2</sup>University of Illinois at Urbana-Champaign</span>
+      </div>
+      <div class="publication-links">
+        <!-- TODO: arXiv link -->
+        <span class="link-block">
+          <a href="#" class="button is-rounded is-dark">
+            <span class="icon"><svg viewBox="0 0 448 512" aria-hidden="true"><g transform="matrix(1.5499998,0,0,-1.5499998,-123.19936,553.59966)"><path d="m 119.65,351.996 c -5.84961,0.13477 -11.1943,-3.29883 -13.502,-8.67578 -2.19629,-5.27051 -0.61914,-8.9668 4.19727,-15.8652 7.05469,-10.3799 78.8242,-96.5625 78.8242,-96.5625 l -15.8828,-14.8633 c -13.3809,-13.3779 -13.9561,-31.333 -1.50977,-43.7754 l 18.4922,-17.6133 -51.5977,-63.377 c -4.00586,-4.26758 -6.48535,-11.7559 -4.24805,-17.1309 2.27832,-5.53613 7.69727,-9.12891 13.6836,-9.07031 3.83398,0.0957 7.43262,1.87402 9.83789,4.86133 l 61.3691,57.0566 94.5762,-90.0703 c 3.19434,-3.08398 7.44336,-4.83984 11.8828,-4.91016 1.60449,0.0039 3.19824,0.245117 4.73242,0.714844 5.7793,1.80566 10.249,6.41797 11.8711,12.252 1.2998,5.47363 -0.27637,11.2334 -4.18164,15.2832 l -83.0859,100.011996 14.8789,13.834 c 11.0957,10.0029 11.1543,27.3906 0.12695,37.4688 l -16.2949,15.6309 56.2559,66.4434 0.0742,0.0859 0.0664,0.0899 c 5.02734,6.53125 7.43164,11.5615 4.83984,17.9395 -3.13379,5.96875 -8.69727,10.29 -15.2559,11.8516 -0.67676,0.0908 -1.35938,0.13574 -2.04297,0.13671 l -0.004,-0.0117 c -4.42871,-0.27051 -8.61035,-2.13086 -11.7754,-5.24023 l -0.13086,-0.10743 -0.12304,-0.11132 -65.207,-59.127 -89.8965,86.2402 c 0,0 -5.33398,6.47754 -10.9707,6.61133 z m 178.104,-33.041 c 0.47852,-0.002 0.95703,-0.0332 1.43164,-0.0957 4.84277,-1.33301 8.95605,-4.54004 11.4316,-8.91016 1.44922,-3.5625 1.00293,-6.45703 -4.19727,-13.2148 l -56.0586,-66.2188 -26.375,25.3027 64.9551,58.9062 c 2.33887,2.41504 5.46484,3.91113 8.8125,4.2168 v 0.0137 z M 192.436,227.402 334.446,57.244 c 2.78711,-3.48926 4.5293,-6.97949 3.3418,-10.9121 -1.16113,-4.30273 -4.43457,-7.71777 -8.68555,-9.05664 -1.08105,-0.333984 -2.20508,-0.503906 -3.33594,-0.505859 -3.20801,0.07617 -6.26953,1.35645 -8.57617,3.58789 l -142.033,135.284999 c -11.1719,11.1719 -9.48242,26.0195 1.39258,36.8945 z"/></g></svg></span>
+            <span>arXiv</span>
+          </a>
+        </span>
+        <span class="link-block">
+          <a href="https://github.com/yuqunw/PhyState" class="button is-rounded is-dark">
+            <span class="icon"><svg viewBox="0 0 496 512" aria-hidden="true"><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg></span>
+            <span>Code</span>
+          </a>
+        </span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="hero teaser" id="video">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+      <video class="overview" controls playsinline preload="metadata" poster="./static/videos/phystate_overview_poster.jpg"
+             aria-label="PhyState overview video">
+        <source src="./static/videos/phystate_overview.mp4" type="video/mp4">
+      </video>
+    </div>
+  </div>
+</section>
+
+<section class="section intro">
+  <div class="container is-max-desktop">
+    <p class="gist">PhyState forecasts the future in 4D. Instead of predicting VAE latents built for pixels, it rolls forward a latent from
+      a pretrained encoder finetuned for 4D perception, and decodes 3D point tracks, velocities, and collision events directly. It
+      also applies to robotics for future 3D point prediction and model predictive control.</p>
+    <details class="abstract" id="abstract">
+      <summary>Abstract</summary>
+      <div class="content has-text-justified">
+        <p>We present PhyState, a world model that forecasts the physics-grounded 4D future from RGB. Instead of predicting pixels,
+          PhyState predicts where things will be in 3D, how fast they move, and when they collide. Our key idea is to construct a
+          compact latent space from a pretrained visual encoder for 4D perception and roll it forward to generate diverse futures.
+          From the predicted latents, we decode future 3D point tracks, velocities, and collisions with a 4D perception model.
+          A good latent must both perceive and forecast well. We test five pretrained encoders, frozen and finetuned, on synthetic
+          and real robot data. We find that good perception does not imply good forecasting, and that 4D supervision, not RGB
+          reconstruction, makes a better latent. From a single RGB frame, PhyState matches PointWorld-L, which takes 3D points as
+          input, on 3D point prediction. It also beats a video generation baseline on real-world rope manipulation with
+          model-predictive control. Code and models will be released.</p>
+      </div>
+    </details>
+  </div>
+</section>
+
+<section class="section" id="architecture">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">Architecture</h2>
+    <figure class="method-fig">
+      <img src="./static/images/method.png" width="2400" height="591"
+           alt="Tokenizer: a pretrained encoder and an adapter turn each input frame into latents; a 4D decoder answers point queries (u, v, t_src, t_tgt, t_cam) with point clouds, velocity and collision probability.">
+      <figcaption><b>Tokenizer.</b> A pretrained visual encoder followed by an adapter, a channel bottleneck, maps each frame to a
+        compact latent, which is the world model's state. Following D4RT, the 4D decoder answers point queries: a query
+        (<i>u</i>, <i>v</i>, <i>t</i><sub>src</sub>, <i>t</i><sub>tgt</sub>, <i>t</i><sub>cam</sub>) asks where the point seen at
+        pixel (<i>u</i>, <i>v</i>) in frame <i>t</i><sub>src</sub> is at time <i>t</i><sub>tgt</sub>, in the camera of frame
+        <i>t</i><sub>cam</sub>, how fast it moves, and whether it collides.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section alt" id="real-demo">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">Real-World Demo</h2>
+    <p class="lead">A box is tossed at a bottle with a can on top. Every model sees the first four frames and predicts the next 18.
+      PhyState decodes the 4D from its own predicted latents. The two video world models predict RGB frames, and their 4D is read
+      from those frames by a finetuned 4D perception model: the <b>video-latent baseline</b> trains the same dynamics model on
+      frozen Wan2.2 VAE latents, and <b>Cosmos-Edge</b> is a pretrained video model over 10&times; larger, finetuned on Kubric.</p>
+    <div class="d4" data-set="real"></div>
+    <p class="take">PhyState predicts the collision and the falling can and keeps the box rigid, though it pushes the bottle and
+      the box further than in the real video, and its appearance drifts, as it is trained only on synthetic Kubric scenes. The
+      video-latent baseline smears the objects after the collision, and Cosmos-Edge loses the box's shape and keeps the can on the
+      bottle, so the 4D read from their frames fails too.</p>
+  </div>
+</section>
+
+<section class="section" id="kubric">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">Kubric</h2>
+    <p class="lead">Contact-rich synthetic scenes from the Kubric validation set. Every model sees frames 0&ndash;3 and predicts
+      frames 4&ndash;23. The video models' 4D is read from their RGB by a finetuned OpenD4RT.</p>
+    <div class="d4" data-set="kubric"></div>
+    <p class="take">The video models often lose the shape or texture of moving objects after a collision, while PhyState keeps
+      their shape in RGB and in 4D. On the Kubric benchmark, PhyState beats the video-latent baseline on every metric.</p>
+  </div>
+</section>
+
+<section class="section alt" id="droid">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">DROID</h2>
+    <p class="lead">Real robot clips from the DROID test set released with PointWorld. PhyState and the video-latent baseline see
+      one RGB frame and the gripper's motion (pink) and predict the next 10 frames; the baseline's 4D is read from its RGB by
+      PhyState's tokenizer. PointWorld-L takes the RGB-D point cloud of the first frame and predicts 3D points only, so its video
+      panel shows its tracks on the real video.</p>
+    <div class="d4" data-set="droid"></div>
+    <p class="take">PhyState moves the manipulated object as a whole with the gripper, while the video-latent baseline can lose
+      it. Quantitatively, PhyState matches PointWorld-L, which takes 3D points as input.</p>
+  </div>
+</section>
+
+<section class="section" id="mpc">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">Rope Manipulation with MPC</h2>
+    <p class="lead">A real robot arm drags a rope toward a goal shape. At each of 9 steps, the planner samples 48 gripper
+      trajectories, predicts the rope's motion with the world model, executes the trajectory predicted to end closest to the goal,
+      and replans from the new observation.</p>
+    <div class="mpc-videos">
+      <figure class="ours"><figcaption>PhyState (ours)</figcaption>
+        <video muted playsinline loop controls preload="none" src="./videos/rope/phystate.mp4"></video></figure>
+      <figure><figcaption>Video-latent baseline</figcaption>
+        <video muted playsinline loop controls preload="none" src="./videos/rope/wan.mp4"></video></figure>
+    </div>
+    <p class="take">PhyState's predicted rope stays close to the measured one, and the run ends 1.3&nbsp;cm from the
+      goal. The video-latent baseline overestimates its progress and ends 2.3&nbsp;cm away.</p>
+  </div>
+</section>
+
+<footer class="footer">
+  <p>Website template borrowed from <a href="https://nerfies.github.io">Nerfies</a>.</p>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"
+        integrity="sha512-dLxUelApnYxpLt6K2iomGngnHO83iUvZytA3YjDUCjT0HDOHKXnVYdf3hU4JjM8uEhxf9nD1/ey98U3t2vZ0qQ==" crossorigin="anonymous"></script>
+<script src="./data/cfg.js"></script>
+<script src="./static/js/site.js"></script>
+<script src="./static/js/d4viewer.js"></script>
+</body>
+</html>

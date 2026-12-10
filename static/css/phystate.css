@@ -1,0 +1,162 @@
+/* PhyState project page.
+   Look and structure follow the SceneDiff page (Nerfies template, Bulma 0.9): the Bulma classes this page uses (hero, section,
+   container, title, button is-rounded is-dark, content, ...) are re-implemented here, so the page needs no CSS framework.
+   The 4D comparison viewer (.d4 ...) is the supplementary page's viewer style, scoped to .d4 and kept light. */
+
+:root { --ink: #363636; --text: #4a4a4a; --line: #e5e7eb; --soft: #f8fafc; --link: hsl(204, 86%, 53%);
+  --nav: 4rem; --accent: #2b56c6; --page: 960px; }
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav) + 8px); -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: #fff; color: var(--text); font: 16px/1.5 'Noto Sans', sans-serif; overflow-x: clip; }
+a { color: var(--link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+img, video { display: block; max-width: 100%; }
+b, strong { color: var(--ink); font-weight: 700; }
+sup, sub { font-size: 75%; line-height: 0; position: relative; vertical-align: baseline; }
+sup { top: -.5em; } sub { bottom: -.25em; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* top bar (as on SceneDiff) */
+.topnav { position: sticky; top: 0; z-index: 50; background: rgba(255, 255, 255, .9); border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.topnav-in { max-width: calc(var(--page) + 3rem); margin: 0 auto; padding: 0 1.5rem; height: var(--nav); display: flex; align-items: center; gap: 2rem; }
+.brand { flex: none; font-weight: 700; font-size: 1.25rem; color: #1a202c; }
+.brand:hover { text-decoration: none; }
+.navlinks { margin-left: auto; display: flex; gap: 2rem; font-size: .875rem; font-weight: 500; overflow-x: auto; scrollbar-width: none; }
+.navlinks::-webkit-scrollbar { display: none; }
+.navlinks a { flex: none; color: #4a5568; transition: color .2s; }
+.navlinks a:hover { color: #2563eb; text-decoration: none; }
+@media (max-width: 1000px) { .navlinks { gap: 1.25rem; } .topnav-in { gap: 1.25rem; padding: 0 1rem; } }
+
+/* Bulma subset */
+.hero-body { padding: 3rem 1.5rem; }
+.section { padding: 3rem 1.5rem; }
+.section.alt { background: var(--soft); }
+.container { margin: 0 auto; width: 100%; }
+/* one width for the whole page: every section (results included) and the top bar's contents are --page wide */
+.is-max-desktop { max-width: var(--page); }
+.has-text-centered { text-align: center; }
+.has-text-justified { text-align: justify; }
+.title { margin: 0 0 1.5rem; color: var(--ink); font-weight: 600; line-height: 1.125; word-break: break-word; }
+.title.is-1 { font-size: 3rem; }
+.title.is-3 { font-size: 2rem; }
+.content p { margin: 0 0 1em; }
+.content p:last-child { margin-bottom: 0; }
+@media (max-width: 768px) { .title.is-1 { font-size: 2rem; } .title.is-3 { font-size: 1.6rem; } .section, .hero-body { padding: 2.25rem 1rem; } }
+
+/* header (Nerfies index.css) */
+.publication-title, .publication-authors { font-family: 'Google Sans', sans-serif; }
+.publication-title { margin-bottom: 1.25rem; text-wrap: balance; }
+.publication-authors { font-size: 1.25rem; }
+.publication-authors + .publication-authors { margin-top: .35rem; }
+.publication-authors a { color: var(--link); }
+.author-block { display: inline-block; }
+.publication-links { margin-top: 1.5rem; }
+.link-block { display: inline-block; }
+.link-block a { margin: 5px 3px; }
+.button { display: inline-flex; align-items: center; justify-content: center; height: 2.5em; padding: calc(.5em - 1px) 1.25em;
+  font-size: 1rem; line-height: 1.5; white-space: nowrap; border: 1px solid transparent; border-radius: 290486px;
+  background: #363636; color: #f5f5f5; }
+.button:hover { background: #2f2f2f; color: #f5f5f5; text-decoration: none; }
+.button:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+.button .icon { display: inline-flex; align-items: center; justify-content: center; width: 1.5rem; height: 1.5rem;
+  margin: 0 .25em 0 calc(-.5em - 1px); }
+.button svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+
+/* overview video, summary box + abstract, method */
+.teaser .hero-body { padding-top: 0; padding-bottom: 2rem; }
+.overview { width: 100%; aspect-ratio: 16 / 9; background: #f3f4f6; border: 1px solid var(--line); border-radius: 10px; }
+.intro { padding-top: 0; }
+.gist { margin: 0; padding: 1.25rem 1.5rem; background: var(--soft); border: 1px solid var(--line); border-radius: 12px;
+  font-size: 1.125rem; line-height: 1.6; color: var(--ink); }
+/* the abstract folds into one small line under the summary box (as on the Pixel Code Policy page); its arrow points right while
+   folded and down when open */
+.abstract { margin: .9rem 1.5rem 0; }
+.abstract > summary { display: inline-flex; align-items: center; gap: 8px; list-style: none; cursor: pointer; font-size: .95rem;
+  font-weight: 600; color: var(--ink); }
+.abstract > summary::-webkit-details-marker { display: none; }
+.abstract > summary::after { content: ""; width: 8px; height: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor;
+  transform: rotate(-45deg) translate(-2px, -2px); transition: transform .2s; }
+.abstract[open] > summary::after { transform: rotate(45deg) translate(-2px, -2px); }
+.abstract > summary:focus-visible { outline: 2px solid var(--link); outline-offset: 4px; border-radius: 4px; }
+.abstract .content { margin-top: .6rem; }
+.method-fig { margin: 0; }
+.method-fig img { width: 100%; height: auto; }
+.method-fig figcaption { margin-top: .9rem; font-size: .95rem; text-align: justify; }
+
+/* results sections */
+.lead { margin: 0 0 1.25rem; text-align: justify; }
+.take { margin: 1.25rem 0 0; color: var(--ink); text-align: justify; }
+.tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; margin: 0 0 1rem; }
+.tabs button { font: inherit; font-size: .9rem; min-height: 36px; padding: .3rem 1rem; border: 1px solid #d1d5db; border-radius: 999px;
+  background: #fff; color: var(--ink); cursor: pointer; }
+.tabs button:hover { border-color: #9ca3af; }
+.tabs button[aria-selected="true"] { background: #363636; border-color: #363636; color: #f5f5f5; }
+.tabs button:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+/* DROID's 10 clips: two rows of five equal tabs (two columns on phones) */
+.d4[data-set="droid"] .tabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); grid-auto-rows: 1fr; }
+.d4[data-set="droid"] .tabs button { line-height: 1.25; padding-inline: .6rem; }
+@media (max-width: 760px) { .d4[data-set="droid"] .tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.mpc-videos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.mpc-videos figure { margin: 0; min-width: 0; }
+.mpc-videos figcaption { margin-bottom: .4rem; font-weight: 600; color: var(--ink); }
+.mpc-videos .ours figcaption { color: var(--accent); }
+.mpc-videos video { width: 100%; aspect-ratio: 16 / 9; background: #000; border: 1px solid var(--line); border-radius: 10px; }
+.mpc-videos .ours video { border: 2px solid var(--accent); }
+@media (max-width: 760px) { .mpc-videos { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 600px) { .has-text-justified, .lead, .take, .method-fig figcaption { text-align: left; } .abstract { margin-inline: .5rem; } }
+
+.footer { padding: 3rem 1.5rem 4rem; background: #fafafa; font-size: .9rem; text-align: center; }
+
+/* 4D comparison viewer (supplementary page style, scoped) */
+.d4 { --fg: #121822; --vmuted: #566170; --vline: #d8dfe8; --vsoft: #e8edf4; --vbg: #f3f6fa; --in: #8a5a00; --pr: var(--accent);
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  color: var(--fg); font: 15px/1.6 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+.d4 .scene { background: #fff; border: 1px solid var(--vline); border-radius: 12px; padding: 0 16px 14px; }
+.d4 .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.d4 .bar { position: sticky; top: var(--nav); z-index: 3; background: #fff; display: flex; flex-wrap: wrap; gap: 8px 14px;
+  align-items: center; padding: 10px 0; border-bottom: 1px solid var(--vline); margin-bottom: 12px; }
+.d4 .bar input[type=range] { flex: 1 1 180px; min-width: 140px; accent-color: var(--accent); }
+.d4 .flbl { font-size: 13.5px; min-width: 150px; white-space: nowrap; }
+.d4 .flbl .in { color: var(--in); font-weight: 600; } .d4 .flbl .pr { color: var(--pr); font-weight: 600; }
+.d4 .seg { display: inline-flex; flex-wrap: wrap; }
+.d4 .seg button { border-radius: 0; margin-left: -1px; }
+.d4 .seg button:first-child { border-radius: 7px 0 0 7px; margin-left: 0; } .d4 .seg button:last-child { border-radius: 0 7px 7px 0; }
+.d4 .bar button { font: inherit; font-size: 13.5px; min-height: 32px; padding: 3px 12px; border: 1px solid var(--vline); border-radius: 7px;
+  background: var(--vbg); color: var(--fg); cursor: pointer; }
+.d4 .bar button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; position: relative; }
+.d4 .play { min-width: 92px; }
+.d4 button:focus-visible, .d4 input:focus-visible, .d4 canvas:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.d4 .mgrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px 12px; }
+@media (max-width: 900px) { .d4 .mgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.d4 figure.mc { margin: 0; min-width: 0; display: grid; gap: 6px; align-content: start; }
+.d4 figure.mc figcaption { display: grid; line-height: 1.3; min-height: 2.6em; }
+.d4 figure.mc figcaption b { font-size: 14.5px; color: var(--fg); } .d4 figure.mc figcaption span { font-size: 12.5px; color: var(--vmuted); }
+.d4 figure.mc.ours figcaption b { color: var(--accent); }
+.d4 .vw, .d4 .p4w { position: relative; aspect-ratio: 1; max-width: 100%; border: 1px solid var(--vline); border-radius: 8px; overflow: hidden; }
+.d4 figure.mc.ours .vw, .d4 figure.mc.ours .p4w { border: 2px solid var(--accent); }
+.d4 .vw { background: #000; } .d4 .vw video { width: 100%; height: 100%; display: block; object-fit: contain; }
+.d4 .p4w { background: #fff; }
+.d4 .p4w canvas { width: 100%; height: 100%; display: block; touch-action: pan-y; cursor: grab; }
+.d4 .p4w canvas:active { cursor: grabbing; }
+.d4 .ld { position: absolute; inset: 0; display: grid; place-items: center; color: #6b6f76; font-size: 13px; pointer-events: none; }
+.d4 .p4w.ok .ld { display: none; }
+.d4 .cmp.armed .p4w { box-shadow: 0 0 0 2px var(--vsoft); }
+.d4 .cmp.droid .vw { aspect-ratio: 16 / 9; }
+@media (max-width: 600px) { .d4 .bar { position: static; } }
+
+/* "Drag to orbit" hint over each 4D view (as on the 4Director page), shown once for about a second: site.js adds .hint when the view is
+   first on screen and loaded, which plays the fade in / hold / fade out below. Hand icon: Font Awesome Free "hand" (CC BY 4.0), as a mask. */
+.d4 .orbit-hint { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+  opacity: 0; pointer-events: none; }
+.d4 .p4w.hint .orbit-hint { animation: orbit-flash 1.6s ease forwards; }
+@keyframes orbit-flash { 0% { opacity: 0; } 15%, 75% { opacity: 1; } 100% { opacity: 0; } }
+.d4 .orbit-hint .hand { width: 34px; height: 34px; animation: orbit-sway 2.4s ease-in-out infinite;
+  filter: drop-shadow(0 0 1px rgba(32, 33, 36, .75)) drop-shadow(0 2px 4px rgba(32, 33, 36, .35)); }
+.d4 .orbit-hint .hand::before { content: ""; display: block; width: 100%; height: 100%; background: #fff;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cpath fill='black' d='M288 32c0-17.7-14.3-32-32-32s-32 14.3-32 32v208h-32V96c0-17.7-14.3-32-32-32s-32 14.3-32 32v272l-41.4-55.2c-10.6-14.1-30.7-17-44.8-6.4s-17 30.7-6.4 44.8l96 128c9.4 12.5 24.2 20.8 40.6 20.8H336c61.9 0 112-50.1 112-112V160c0-17.7-14.3-32-32-32s-32 14.3-32 32v80h-32V96c0-17.7-14.3-32-32-32s-32 14.3-32 32v144h-32V32z'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cpath fill='black' d='M288 32c0-17.7-14.3-32-32-32s-32 14.3-32 32v208h-32V96c0-17.7-14.3-32-32-32s-32 14.3-32 32v272l-41.4-55.2c-10.6-14.1-30.7-17-44.8-6.4s-17 30.7-6.4 44.8l96 128c9.4 12.5 24.2 20.8 40.6 20.8H336c61.9 0 112-50.1 112-112V160c0-17.7-14.3-32-32-32s-32 14.3-32 32v80h-32V96c0-17.7-14.3-32-32-32s-32 14.3-32 32v144h-32V32z'/%3E%3C/svg%3E") center / contain no-repeat; }
+.d4 .orbit-hint .olbl { padding: 3px 10px; border-radius: 999px; background: rgba(255, 255, 255, .9); box-shadow: 0 1px 3px rgba(32, 33, 36, .2);
+  color: #353a47; font: 600 12px/1.4 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+@keyframes orbit-sway { 0%, 100% { transform: translateX(-16px) rotate(-10deg); } 50% { transform: translateX(16px) rotate(10deg); } }
+@media (prefers-reduced-motion: reduce) { .d4 .orbit-hint .hand { animation: none; } }
