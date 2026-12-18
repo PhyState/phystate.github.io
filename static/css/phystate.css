@@ -108,6 +108,10 @@ sup { top: -.5em; } sub { bottom: -.25em; }
 @media (max-width: 760px) { .mpc-videos { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 600px) { .has-text-justified, .lead, .take, .method-fig figcaption { text-align: left; } .abstract { margin-inline: .5rem; } }
 
+/* BibTeX */
+.bibtex { margin: 0; padding: 1.25rem 1.5rem; overflow-x: auto; background: #fff; border: 1px solid var(--line); border-radius: 10px;
+  font: .85rem/1.6 ui-monospace, "SF Mono", Menlo, Consolas, monospace; color: var(--ink); }
+
 .footer { padding: 3rem 1.5rem 4rem; background: #fafafa; font-size: .9rem; text-align: center; }
 
 /* 4D comparison viewer (supplementary page style, scoped) */
